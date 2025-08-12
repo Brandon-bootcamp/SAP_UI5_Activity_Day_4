@@ -1,0 +1,114 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" 
+          xmlns="sap.m"
+          xmlns:core="sap.ui.core" 
+          controllerName="com.training.exer1delacruz.controller.MainView">
+    <Page id="page" title="{i18n>title}" floatingFooter="true">
+        <content>
+            <sap.ui.layout.form:Form editable="true" xmlns:sap.ui.layout.form="sap.ui.layout.form" id="form0">
+                <sap.ui.layout.form:formContainers>
+                    <sap.ui.layout.form:FormContainer title="{i18n>detailsTitle}" id="container0">
+                        <sap.ui.layout.form:formElements>
+
+                            <sap.ui.layout.form:FormElement label="{i18n>lblFname}" id="label_fname">
+                                <sap.ui.layout.form:fields>
+                                    <Input width="100%" id="input_fname"/>
+                                </sap.ui.layout.form:fields>
+                            </sap.ui.layout.form:FormElement>
+
+                            <sap.ui.layout.form:FormElement label="{i18n>lblLname}" id="label_lname">
+                                <sap.ui.layout.form:fields>
+                                    <Input width="100%" id="input_lname"/>
+                                </sap.ui.layout.form:fields>
+                            </sap.ui.layout.form:FormElement>
+
+                            <sap.ui.layout.form:FormElement label="{i18n>lblMopay}" id="label_mopayment">
+                                <sap.ui.layout.form:fields>
+                                    <Select id="select_mopayment" forceSelection="false" change="onChangeMOP">
+                                        <items>
+                                            <core:Item id="idItmCOD"   text="{i18n>itemCod}" key="COD"/>
+                                            <core:Item id="idItmCC"    text="{i18n>itemCc}"  key="CC"/>
+                                            <core:Item id="idItmGCash" text="{i18n>itemGc}"  key="GCASH"/>
+                                        </items>
+                                    </Select>
+                                </sap.ui.layout.form:fields>
+                            </sap.ui.layout.form:FormElement>
+
+                            <sap.ui.layout.form:FormElement label="{i18n>lblMobile}" id="idLblPhone" visible="false">
+                                <sap.ui.layout.form:fields>
+                                    <Input width="100%" id="idInputPhone" value="" visible="false"/>
+                                </sap.ui.layout.form:fields>
+                            </sap.ui.layout.form:FormElement>
+
+                            <sap.ui.layout.form:FormElement label="{i18n>lblCredeets}" id="lblCredeets" visible="false">
+                                <sap.ui.layout.form:fields>
+                                    <Input width="100%" id="idCredeets" value="" visible="false"/>
+                                </sap.ui.layout.form:fields>
+                            </sap.ui.layout.form:FormElement>
+
+                        </sap.ui.layout.form:formElements>
+                    </sap.ui.layout.form:FormContainer>
+                </sap.ui.layout.form:formContainers>
+            <sap.ui.layout.form:layout>
+            <sap.ui.layout.form:ResponsiveGridLayout id="layout0"/>
+            </sap.ui.layout.form:layout></sap.ui.layout.form:Form>
+            
+            <Table id="idTableSCart" inset="false">
+                <headerToolbar>
+                    <OverflowToolbar id="idOFT">
+                        <content>
+                            <Title id="idTableTitleSCart" text="{i18n>tlbrTitle}"/>
+                            <ToolbarSpacer id="idTSpacer"/>
+
+                            <!-- Add Items Button -->
+                            <Button id="idBtnAddItems" 
+                                    icon="sap-icon://cart-4"                            
+                                    tooltip="Add to Cart" 
+                                    press="onAddItem"/>
+
+                        </content>
+                    </OverflowToolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column id="idCol1">
+                        <Text id="idColText1" text="{i18n>colItem}" />
+                    </Column>
+                    <Column id="idCol2">
+                        <Text id="idColText2" text="{i18n>colQuan}" />
+                    </Column>
+                    <Column id="idCol3">
+                        <Text id="idColText3" text="{i18n>colPric}" />
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem id="idColListItem1" vAlign="Middle">
+                        <cells>
+                            <Text id="idText1" text="{i18n>it1Item}" />
+                            <Text id="idText2" text="{i18n>it1Quan}" />
+                            <Text id="idText3" text="{i18n>it1Pric}" />
+                        </cells>
+                    </ColumnListItem>
+                    <ColumnListItem id="idColListItem2" vAlign="Middle">
+                        <cells>
+                            <Text id="idText4" text="{i18n>it2Item}" />
+                            <Text id="idText5" text="{i18n>it2Quan}" />
+                            <Text id="idText6" text="{i18n>it2Pric}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+
+            </Table>
+        </content>
+
+        <footer>
+            <OverflowToolbar id="idOFTFooter">
+            <ToolbarSpacer id="idTSpacerFooter"/>
+
+            <!-- Check Out Button -->
+            <Button id="idBtnCheckout" text="{i18n>btnChOut}" tooltip="{i18n>btnChOut}" press="onPressCheckout"/>
+            </OverflowToolbar>
+        </footer>
+
+    </Page>
+</mvc:View>
