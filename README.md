@@ -1,1 +1,1 @@
-# Day 4 - Views, Controllers and Internationalization (SAP BAS)
+# Day 4 & 6- Views, Controllers and Internationalization (SAP BAS)

@@ -79,12 +79,23 @@
           "target": [
             "TargetMainView"
           ]
+        },
+        {
+          "name": "RouteReviewPage",
+          "pattern": "Review/{firstName}",
+          "target": [
+            "TargetReviewPage"
+          ]
         }
       ],
       "targets": {
         "TargetMainView": {
           "id": "MainView",
           "name": "MainView"
+        },
+        "TargetReviewPage": {
+          "id": "ReviewPage",
+          "name": "ReviewPage"
         }
       }
     },
